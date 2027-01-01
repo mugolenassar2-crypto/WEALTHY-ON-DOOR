@@ -1,135 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WEALTHY ON DOOR | Marketplace</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f6f6f6;color:#171717;font-family:Arial,sans-serif}
-header{background:#101010;color:white;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px}
-.brand img{width:43px;height:43px}
-.brand h2{color:#dfb84e;font-size:17px;margin:0}
-.brand small{color:#ddd;font-size:10px}
-button{border:0;border-radius:7px;padding:12px 16px;font-weight:bold;cursor:pointer}
-.gold{background:#d9ae42;color:#111}
-.hero{background:#151515;color:white;padding:45px 6%;text-align:center}
-.hero h1{font-size:32px;color:#e5bd58;margin:5px}
-.hero p{color:#ddd}
-.search{width:90%;max-width:520px;padding:14px;border:0;border-radius:8px;margin:15px 0}
-.categories{display:flex;gap:9px;overflow-x:auto;padding:17px 5%;background:white}
-.categories button{background:#eee;white-space:nowrap}
-main{padding:22px 5%}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.product{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 9px #00000012}
-.product img{width:100%;height:145px;object-fit:cover;background:#eee}
-.details{padding:12px}
-.details h3{font-size:15px;margin:4px 0}
-.price{font-weight:bold;color:#9b741b;margin:8px 0}
-.stock{font-size:11px;color:#168348}
-.buy{width:100%;margin-top:10px;background:#171717;color:white}
-.sell{margin:25px 5%;padding:25px;background:#171717;color:white;border-radius:14px;text-align:center}
-.sell h2{color:#e5bd58}
-.sell p{color:#ddd}
-footer{background:#101010;color:white;text-align:center;padding:25px;font-size:13px}
-footer strong{color:#e5bd58}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.product img{height:190px}}
-</style>
-</head>
-<body>
-<header>
-<div class="brand">
-<img src="logo.svg" alt="Nassar Infinity logo">
-<div><h2>WEALTHY ON DOOR</h2><small>YOUR MARKET. YOUR OPPORTUNITY.</small></div>
-</div>
-<button class="gold" onclick="sell()">SELL ITEM</button>
-</header>
-
-<section class="hero">
-<h1>Welcome to Wealthy on Door</h1>
-<p>Discover products. Connect with sellers. Shop with confidence.</p>
-<input class="search" id="search" placeholder="Search products..." oninput="filterProducts()">
-<br><button class="gold" onclick="document.getElementById('products').scrollIntoView()">EXPLORE MARKETPLACE</button>
-</section>
-
-<nav class="categories">
-<button onclick="category('All')">All items</button>
-<button onclick="category('Phones')">Phones</button>
-<button onclick="category('Fashion')">Fashion</button>
-<button onclick="category('Electronics')">Electronics</button>
-<button onclick="category('Home')">Home</button>
-<button onclick="category('Vehicles')">Vehicles</button>
-<button onclick="category('Other')">Other</button>
-</nav>
-
-<main id="products">
-<div class="sectionhead">
-<h2>Explore Products</h2>
-<span>UGX</span>
-</div>
-<p id="notice" style="color:#777;font-size:13px">Discover what sellers have to offer.</p>
-<div class="grid" id="grid">
-<div class="product" data-category="Phones">
-<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" alt="Phone">
-<div class="details"><h3>Smartphones</h3><div class="price">Seller's price</div><span class="stock">● Sample category</span><button class="buy" onclick="buy()">BUY / CONTACT</button></div>
-</div>
-<div class="product" data-category="Fashion">
-<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Shoes">
-<div class="details"><h3>Shoes & Fashion</h3><div class="price">Seller's price</div><span class="stock">● Sample category</span><button class="buy" onclick="buy()">BUY / CONTACT</button></div>
-</div>
-<div class="product" data-category="Electronics">
-<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Headphones">
-<div class="details"><h3>Electronics</h3><div class="price">Seller's price</div><span class="stock">● Sample category</span><button class="buy" onclick="buy()">BUY / CONTACT</button></div>
-</div>
-<div class="product" data-category="Home">
-<img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500" alt="Furniture">
-<div class="details"><h3>Home & Furniture</h3><div class="price">Seller's price</div><span class="stock">● Sample category</span><button class="buy" onclick="buy()">BUY / CONTACT</button></div>
-</div>
-</div>
-</main>
-
-<section class="sell">
-<h2>Have something to sell?</h2>
-<p>Join our marketplace and reach customers.</p>
-<p>Listing fee: <strong>UGX 1,000 per product / 30 days</strong></p>
-<button class="gold" onclick="sell()">START SELLING</button>
-</section>
-
-<footer>
-<p>WEALTHY ON DOOR</p>
-<p>Created by <strong>Mugole Nassar</strong></p>
-<p>© 2026 Wealthy on Door. All rights reserved.</p>
-</footer>
-
-<script>
 function sell(){
-alert("Seller registration is coming soon. Sellers will pay UGX 1,000 per product and wait for administrator approval.");
-}
-function buy(){
-alert("These are sample display items. Real seller contacts will appear when approved products are published.");
-}
-function filterProducts(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.product').forEach(p=>{
-p.style.display=p.innerText.toLowerCase().includes(q)?'block':'none';
-});
-}
-function category(c){
-document.querySelectorAll('.product').forEach(p=>{
-p.style.display=(c==='All'||p.dataset.category===c)?'block':'none';
-});
-}
-</script>
+let name = prompt("Enter your full name:");
+if(!name) return;
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = "https://vatabyfsdmjxiodjjygz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_lemgXjl2PZGrQymWOxU25A_DXrx9yzL";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-console.log("Wealthy on Door: Supabase connected");
-</script>
+let phone = prompt("Enter your phone number:");
+if(!phone) return;
 
-</body>
-</html>
+async function registerSeller(){
+const {data,error} = await supabaseClient
+.from('sellers')
+.insert([{
+full_name:name,
+phone:phone
+}])
+.select();
+
+if(error){
+alert("Registration failed: "+error.message);
+}else{
+alert("Registration successful! Welcome to Wealthy on Door.");
+}
+}
+
+registerSeller();
+}

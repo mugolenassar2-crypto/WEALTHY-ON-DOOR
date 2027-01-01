@@ -130,25 +130,26 @@ alert("Seller registration form is being prepared.");
 
 async function registerSeller(event){
 event.preventDefault();
-
 const name = document.getElementById("sellerName").value.trim();
 const phone = document.getElementById("sellerPhone").value.trim();
 const status = document.getElementById("sellerStatus");
-
 status.textContent = "Submitting registration...";
 
-const {error} = await supabaseClient
+try {
+const { error } = await supabaseClient
 .from("sellers")
 .insert([{full_name:name, phone:phone}]);
 
-if(error){
-status.textContent = "Registration failed: " + error.message;
-}else{
+if(error) throw error;
+
 status.textContent = "Registration successful! Welcome to Wealthy on Door.";
 document.querySelector("#sellerForm form").reset();
-}
-}
 
+} catch(error) {
+console.error(error);
+status.textContent = "Registration failed: " + error.message;
+}
+}
 function buy(){
 alert("These are sample display items. Real seller contacts will appear when approved products are published.");
 }

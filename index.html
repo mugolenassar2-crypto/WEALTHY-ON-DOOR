@@ -101,12 +101,54 @@ footer strong{color:#e5bd58}
 <p>WEALTHY ON DOOR</p>
 <p>Created by <strong>Mugole Nassar</strong></p>
 <p>© 2026 Wealthy on Door. All rights reserved.</p>
-</footer>
+
+<section id="sellerForm" style="display:none;padding:25px;background:#f4f4f4;color:#222;">
+<h2>Seller Registration</h2>
+<form onsubmit="registerSeller(event)">
+<input id="sellerName" placeholder="Full name" required
+style="display:block;width:100%;padding:12px;margin:10px 0;">
+<input id="sellerPhone" type="tel" placeholder="Phone number" required
+style="display:block;width:100%;padding:12px;margin:10px 0;">
+<button class="gold" type="submit">REGISTER</button>
+</form>
+<p id="sellerStatus"></p>
+</section>
+\n</footer>
 
 <script>
 function sell(){
-alert("Seller registration is coming soon. Sellers will pay UGX 1,000 per product and wait for administrator approval.");
+let form = document.getElementById("sellerForm");
+
+if(form){
+form.style.display = "block";
+form.scrollIntoView({behavior:"smooth"});
+return;
 }
+
+alert("Seller registration form is being prepared.");
+}
+
+async function registerSeller(event){
+event.preventDefault();
+
+const name = document.getElementById("sellerName").value.trim();
+const phone = document.getElementById("sellerPhone").value.trim();
+const status = document.getElementById("sellerStatus");
+
+status.textContent = "Submitting registration...";
+
+const {error} = await supabaseClient
+.from("sellers")
+.insert([{full_name:name, phone:phone}]);
+
+if(error){
+status.textContent = "Registration failed: " + error.message;
+}else{
+status.textContent = "Registration successful! Welcome to Wealthy on Door.";
+document.querySelector("#sellerForm form").reset();
+}
+}
+
 function buy(){
 alert("These are sample display items. Real seller contacts will appear when approved products are published.");
 }
